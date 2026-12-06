@@ -20,6 +20,9 @@ app.use('/api/dashboard', requireAuth, require('./routes/dashboard'));
 app.use('/api/motorcycles', requireAuth, require('./routes/motorcycles'));
 app.use('/api/riders', requireAuth, require('./routes/riders'));
 app.use('/api/payments', requireAuth, require('./routes/payments'));
+app.use('/api/expenses', requireAuth, require('./routes/expenses'));
+app.use('/api/maintenance', requireAuth, require('./routes/maintenance'));
+app.use('/api/reports', requireAuth, require('./routes/reports'));
 app.use('/api', (req, res) => res.status(404).json({ message: 'Not found.' }));
 
 // In production the built web app is served by this same server.
@@ -35,6 +38,9 @@ app.use((err, req, res, next) => {
     return res.status(409).json({
       message: 'This record already exists. Check unique fields such as the registration number, national ID or reference.',
     });
+  }
+  if (err.code === 'ER_NO_REFERENCED_ROW_2') {
+    return res.status(400).json({ message: 'The selected motorcycle, rider or user could not be found.' });
   }
   if (err.expose && err.status) return res.status(err.status).json({ message: err.message });
   console.error(err);

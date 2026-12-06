@@ -29,4 +29,12 @@ function mondayOf(ymd) {
   return addDays(ymd, -daysSinceMonday);
 }
 
-module.exports = { localDate, parseYmd, isValidYmd, addDays, mondayOf };
+// First and last day of a month written as YYYY-MM. Returns null for anything else.
+function monthRange(ym) {
+  const m = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(String(ym || ''));
+  if (!m) return null;
+  const nextStart = new Date(Date.UTC(Number(m[1]), Number(m[2]), 1)).toISOString().slice(0, 10);
+  return { start: `${ym}-01`, end: addDays(nextStart, -1) };
+}
+
+module.exports = { localDate, parseYmd, isValidYmd, addDays, mondayOf, monthRange };
