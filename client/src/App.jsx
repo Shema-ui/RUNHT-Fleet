@@ -5,12 +5,18 @@ import Dashboard from './pages/Dashboard.jsx';
 import Motorcycles from './pages/Motorcycles.jsx';
 import Riders from './pages/Riders.jsx';
 import Payments from './pages/Payments.jsx';
+import Expenses from './pages/Expenses.jsx';
+import Maintenance from './pages/Maintenance.jsx';
+import Reports from './pages/Reports.jsx';
 
 const NAV = [
   { key: 'dashboard', label: 'Dashboard', Page: Dashboard },
   { key: 'motorcycles', label: 'Motorcycles', Page: Motorcycles },
   { key: 'riders', label: 'Riders', Page: Riders },
   { key: 'payments', label: 'Payments', Page: Payments },
+  { key: 'expenses', label: 'Expenses', Page: Expenses },
+  { key: 'maintenance', label: 'Maintenance', Page: Maintenance },
+  { key: 'reports', label: 'Reports', Page: Reports },
 ];
 
 export default function App() {

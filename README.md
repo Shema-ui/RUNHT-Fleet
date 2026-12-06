@@ -3,11 +3,11 @@
 Manages a motorcycle transport fleet: motorcycles, riders, assignments, weekly RWF payments,
 mobile money recording, receipts and a weekly collection report.
 
-**Status:** Foundation and first modules are built (phases 1 to 5 of the spec: schema, sign-in,
-dashboard, motorcycles, riders, weekly obligations, payments, receipts). Not yet built: expenses
-and maintenance screens, GPS tracking, PDF and Excel exports, photo and document uploads, and
-live MTN MoMo or Airtel Money integration. The database tables for expenses, maintenance and GPS
-already exist so those modules can be added without schema changes.
+**Status:** Built: sign-in, dashboard, motorcycles, riders, weekly obligations, payments and
+receipts, expenses, maintenance records with due-service alerts, and a monthly report with CSV
+(Excel) download. Not yet built: GPS tracking, PDF export, photo and document uploads, expense
+receipt uploads, and live MTN MoMo or Airtel Money integration. The GPS table already exists, so
+that module can be added without a schema change.
 
 ## Stack
 
@@ -75,6 +75,9 @@ against a real MySQL database. Work through the checklist below before using the
 - Print a receipt. Check the applied weeks and the balance.
 - Unassign the motorcycle. Check that the history is kept and no charge is created after the end date.
 - Suspend a rider with no motorcycle. Check that no new charges are created for them. Their old balance must still show.
+- Record an expense, then correct it. Check that the audit log shows the old and new amounts.
+- Record a service with a next-service date in the past. It must appear under "Due for service".
+- Open the monthly report for the current month. Download the CSV and open it in Excel. Check that the totals match the screen.
 
 ## Business rules (assumptions)
 
@@ -88,6 +91,10 @@ These are the defaults I chose. Change them in the code if your business works d
 - **Ending an assignment:** removes any unpaid charges dated after the end date. Paid charges are kept.
 - **Suspended or inactive riders:** stop accruing new charges. Existing arrears remain.
 - **Dashboard "monthly revenue":** payments received this month (cash basis).
+- **Monthly report:** cash received is all payments dated in the month. Costs are expenses plus maintenance
+  records dated in the month. A motorcycle's "collected" counts payments applied to charges for weeks starting
+  in the month, so a payment in the month for an earlier week is not counted there.
+- **Corrections:** expenses and service records can be corrected, but never deleted. Each correction is logged.
 - **Time zone:** Rwanda (UTC+2). Business dates are calendar dates, not server clock times.
 - **Roles:** `super_admin` and `admin` can change records. `operator` can only record payments and view. Only `super_admin` is created by the seed script.
 - **Sensitive data:** national IDs are masked everywhere. Revealing one is logged in the audit log.
